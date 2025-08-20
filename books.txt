@@ -1,0 +1,3 @@
+B001|Java Programming|John Smith|Programming|45.99|Tech Books Inc|2023|50
+B002|Database Design|Jane Doe|Computer Science|39.99|Data Press|2022|30
+B003|Web Development|Mike Johnson|Programming|42.50|Web Publishers|2023|25

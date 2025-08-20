@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://java.sun.com/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://java.sun.com/xml/ns/javaee 
+         http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"
+         version="3.0"
+         metadata-complete="true">
+
+    <display-name>Pahana Edu Billing System</display-name>
+
+    <!-- Reduce jar scanning on Tomcat 7 to avoid multi-release jar errors -->
+    <context-param>
+        <param-name>org.apache.catalina.startup.ContextConfig.jarsToSkip</param-name>
+        <param-value>jackson-*.jar,HikariCP-*.jar,guava-*.jar</param-value>
+    </context-param>
+    <context-param>
+        <param-name>org.apache.catalina.startup.TldConfig.jarsToSkip</param-name>
+        <param-value>jackson-*.jar,HikariCP-*.jar,guava-*.jar</param-value>
+    </context-param>
+
+    <!-- Authorization Filter -->
+    <filter>
+        <filter-name>AuthorizationFilter</filter-name>
+        <filter-class>com.pahanaedu.filter.AuthorizationFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>AuthorizationFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- Login Servlet -->
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>com.pahanaedu.servlet.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+
+    <!-- Logout Servlet -->
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>com.pahanaedu.servlet.LogoutServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/logout</url-pattern>
+    </servlet-mapping>
+
+    <!-- Customer Servlet (explicit mapping because metadata-complete disables annotations) -->
+    <servlet>
+        <servlet-name>CustomerServlet</servlet-name>
+        <servlet-class>com.pahanaedu.servlet.CustomerServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CustomerServlet</servlet-name>
+        <url-pattern>/customers</url-pattern>
+    </servlet-mapping>
+
+    <!-- Debug & Test Servlets (explicit mappings) -->
+    <servlet>
+        <servlet-name>DebugCustomerServlet</servlet-name>
+        <servlet-class>com.pahanaedu.servlet.DebugCustomerServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DebugCustomerServlet</servlet-name>
+        <url-pattern>/debug-customers</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>TestDatabaseServlet</servlet-name>
+        <servlet-class>com.pahanaedu.servlet.TestDatabaseServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>TestDatabaseServlet</servlet-name>
+        <url-pattern>/test-db</url-pattern>
+    </servlet-mapping>
+
+    <!-- Book Servlet -->
+    <servlet>
+        <servlet-name>BookServlet</servlet-name>
+        <servlet-class>com.pahanaedu.servlet.BookServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>BookServlet</servlet-name>
+        <url-pattern>/books/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- Sale Servlet -->
+    <servlet>
+        <servlet-name>SaleServlet</servlet-name>
+        <servlet-class>com.pahanaedu.servlet.SaleServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>SaleServlet</servlet-name>
+        <url-pattern>/sales/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- Stock Servlet -->
+    <servlet>
+        <servlet-name>StockServlet</servlet-name>
+        <servlet-class>com.pahanaedu.servlet.StockServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>StockServlet</servlet-name>
+        <url-pattern>/stock/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- Supplier Servlet -->
+    <servlet>
+        <servlet-name>SupplierServlet</servlet-name>
+        <servlet-class>com.pahanaedu.servlet.SupplierServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>SupplierServlet</servlet-name>
+        <url-pattern>/suppliers/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- Employee Servlet -->
+    <servlet>
+        <servlet-name>EmployeeServlet</servlet-name>
+        <servlet-class>com.pahanaedu.servlet.EmployeeServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>EmployeeServlet</servlet-name>
+        <url-pattern>/employees/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- Order Servlet -->
+    <servlet>
+        <servlet-name>OrderServlet</servlet-name>
+        <servlet-class>com.pahanaedu.servlet.OrderServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>OrderServlet</servlet-name>
+        <url-pattern>/orders/*</url-pattern>
+    </servlet-mapping>
+
+
+
+    <!-- Welcome File -->
+    <welcome-file-list>
+        <welcome-file>login.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- Error Pages -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+    
+    <error-page>
+        <error-code>500</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+
+</web-app>
