@@ -1,3 +1,0 @@
-admin|admin123|ADMIN
-employee|emp123|EMPLOYEE
-user|user123|USER
